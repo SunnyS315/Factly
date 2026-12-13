@@ -27,7 +27,9 @@ FACTLY 2.0 is a research prototype for studying misinformation through multiple 
 
 ```text
 configs/                  Experiment and model configuration
-data/                     Dataset documentation only; raw data is not committed
+datasets/
+  raw/                    Local raw datasets (not committed)
+  processed/              Local processed datasets (not committed)
 docs/                     Research, setup and contribution documentation
 experiments/              Experiment plans and protocols
 notebooks/                Exploratory notebooks
@@ -53,7 +55,8 @@ For Windows PowerShell:
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+# Install the pinned dependencies after requirements.txt is added
+# as part of the reviewed codebase migration.
 ```
 
 Do not commit local virtual environments, raw datasets, trained checkpoints, credentials, or large generated artifacts.
