@@ -35,8 +35,10 @@ This document records the status of work completed in the previous local FACTLY 
 ## Current GitHub work
 
 - Added `scripts/audit_mmm_trend.py` to compare the official MMM-TREND workbook's candidate-image IDs against a local image directory.
-- Added `requirements-audit.txt`, helper unit tests in `tests/test_mmm_trend_audit.py`, and a GitHub Actions workflow for Python checks.
-- Smoke-tested the audit utility on a synthetic two-record workbook with two sample image files, including image decode verification; all four helper unit tests passed. This validates the script mechanics only, not the real MMM-TREND archive.
+- The audit follows the upstream benchmark image priority: CLIP best match → BLIP best match → candidate IDs 1–10. Exact filenames take precedence over extension-insensitive fallback; ambiguous matches are reported rather than guessed.
+- The audit emits aggregate JSON, per-ID CSV, and a per-record selected-image manifest with coverage summaries by language and original authenticity label.
+- Added `requirements-audit.txt`, unit/integration tests in `tests/test_mmm_trend_audit.py`, and a GitHub Actions workflow for Python checks.
+- The synthetic four-record workbook integration test covers CLIP/BLIP/candidate fallback, record-level coverage, manifest generation, and image decoding. The latest GitHub Actions run passed. This validates the audit code path only, not the real MMM-TREND archive.
 - Added dataset governance and an experiment plan in `experiments/MMM_TREND_IMAGE_PLAN.md`.
 - Opened [issue #1](https://github.com/SunnyS315/Factly/issues/1) to track the real archive acceptance gate.
 - The real MMM-TREND archive is still awaiting local download and has not been accepted or trained on.
