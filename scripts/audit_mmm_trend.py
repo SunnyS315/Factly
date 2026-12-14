@@ -186,8 +186,12 @@ def main() -> int:
         if selected["source_column"]:
             selection_sources[selected["source_column"]] += 1
 
-        language = str(row.get("Language", "<MISSING>")).strip() or "<MISSING>"
-        authenticity = str(row.get("Authenticity", "<MISSING>")).strip() or "<MISSING>"
+        language_value = row.get("Language")
+        authenticity_value = row.get("Authenticity")
+        language = str(language_value).strip() if pd.notna(language_value) else "<MISSING>"
+        authenticity = str(authenticity_value).strip() if pd.notna(authenticity_value) else "<MISSING>"
+        language = language or "<MISSING>"
+        authenticity = authenticity or "<MISSING>"
         for group, key in ((coverage_by_language, language), (coverage_by_authenticity, authenticity)):
             group[key]["records"] += 1
             group[key]["with_selected_image"] += int(has_image)
@@ -292,6 +296,10 @@ def main() -> int:
         report["warnings"].append("Authenticity has missing or non-Real/Fake values; inspect label counts before training.")
     if rows_with_candidates and not rows_with_local_image:
         report["warnings"].append("Candidate image IDs exist, but no row matched a local image file.")
+    if ambiguous_selected_images:
+        report["warnings"].append(
+            "Some preferred image IDs resolve to multiple local files; inspect the manifest and filename collisions."
+        )
 
     if args.verify_images:
         try:
