@@ -32,13 +32,20 @@ This document records the status of work completed in the previous local FACTLY 
 - Reported experiments were run with one seed. Avoid treating small metric differences as robust conclusions.
 - Feature choices informed by test results must be disclosed as a model-selection limitation.
 
+## Current GitHub work
+
+- Added `scripts/audit_mmm_trend.py` to compare the official MMM-TREND workbook's candidate-image IDs against a local image directory.
+- Smoke-tested the audit utility on a synthetic two-record workbook with two sample image files, including image decode verification. This validates the script mechanics only; it does not validate the real MMM-TREND archive.
+- Added dataset governance and an experiment plan in `experiments/MMM_TREND_IMAGE_PLAN.md`.
+- The real MMM-TREND archive is still awaiting local download and has not been accepted or trained on.
+
 ## Pending work
 
 - Reconcile and selectively port reviewed code from the local workspace into this clean repository.
 - Add tests and dependency pinning.
-- Validate the proposed MMM-TREND image archive and licensing.
+- Validate the real MMM-TREND image archive and licensing.
 - Implement image and image–text experiments only after the dataset acceptance gate passes.
-- Evaluate with appropriate splits, multiple seeds, class-wise metrics and error analysis.
+- Evaluate with appropriate temporal/spatial protocols, multiple seeds, class-wise metrics and error analysis.
 
 ## Reporting rule
 
