@@ -42,6 +42,7 @@ This document records the status of work completed in the previous local FACTLY 
 - Added dataset governance and an experiment plan in `experiments/MMM_TREND_IMAGE_PLAN.md`.
 - Opened [issue #1](https://github.com/SunnyS315/Factly/issues/1) to track the real archive acceptance gate.
 - The real MMM-TREND archive is still awaiting local download and has not been accepted or trained on.
+- The upstream README links images for anonymous review but does not state a reuse licence; a standalone LICENSE file is not visible in the upstream repository root. Redistribution rights remain unverified, so dataset files/images must stay out of the public FACTLY repository unless explicit permission is confirmed.
 
 ## Pending work
 
