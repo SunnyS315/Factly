@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.pyd
@@ -50,3 +50,12 @@ models/**
 !checkpoints/.gitkeep
 !results/.gitkeep
 !reports/.gitkeep
+
+# Machine-specific dependency snapshot
+/requirements-win-py313-cu126.lock.txt
+
+# Local generated experiment outputs
+/reports/*
+!/reports/README.md
+/results/*
+!/results/README.md
