@@ -47,7 +47,7 @@ tests/                    Automated tests
 
 ## Setup
 
-The main development environment currently uses Python 3.13 and PyTorch with CUDA support. Exact dependency versions will be pinned in `requirements.txt` after the project environment is consolidated.
+The current development environment uses Python 3.13. The repository's `requirements.txt` contains the reviewed direct application dependencies. PyTorch must be installed separately for each contributor's operating system and hardware.
 
 For Windows PowerShell:
 
@@ -55,9 +55,14 @@ For Windows PowerShell:
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-# Install the pinned dependencies after requirements.txt is added
-# as part of the reviewed codebase migration.
+python -m pip install -r requirements.txt
 ```
+
+Install PyTorch and (where required) torchvision using the official hardware-specific selector: https://pytorch.org/get-started/locally/
+
+The current development workstation uses PyTorch 2.14.1+cu126 and torchvision 0.29.1+cu126 with an NVIDIA RTX 2050. These CUDA-specific wheels are not a universal requirement.
+
+For the MMM-TREND Excel/image audit, install the additional dependency set with `python -m pip install -r requirements-audit.txt`.
 
 Do not commit local virtual environments, raw datasets, trained checkpoints, credentials, or large generated artifacts.
 
