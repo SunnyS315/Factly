@@ -16,7 +16,17 @@ py -3.13 -m venv .venv
 python -m pip install --upgrade pip
 ```
 
-Install dependencies only after checking the project's canonical dependency file. Do not create a second conflicting environment or silently upgrade core ML packages.
+Install the reviewed application dependencies with `python -m pip install -r requirements.txt`.
+
+Install PyTorch separately for your operating system and hardware using the official selector: https://pytorch.org/get-started/locally/
+
+The current development workstation has PyTorch 2.14.1+cu126 and torchvision 0.29.1+cu126 on an NVIDIA RTX 2050. Do not copy that CUDA-specific build blindly to CPU-only machines or different CUDA configurations.
+
+For the MMM-TREND archive audit, install the additional workbook dependency with `python -m pip install -r requirements-audit.txt`.
+
+The local `requirements-win-py313-cu126.lock.txt` is an environment snapshot, not the team's generic install contract. Do not use it as a cross-platform requirements file.
+
+Do not create a second conflicting environment or silently upgrade core ML packages.
 
 ## Existing local modules
 
