@@ -46,6 +46,18 @@ Official source: https://github.com/elephant-trunks/MMM-TREND
 
 The source README states that original labels were consolidated as True/Real → `Real` and False/Fake → `Fake`. Records originally marked “Maybe Real” or “Maybe Fake” were assigned to the minority class of their year-quarter. This label-processing rule must be disclosed in analysis because it can introduce label uncertainty.
 
+### Licensing and redistribution caution
+
+The upstream README provides an anonymous-review link for the image archive, but it does not state a specific reuse licence for the image files. The visible upstream repository root lists the data/code/readme/requirements entries and does not show a standalone `LICENSE` file. This does **not** establish that research use is prohibited; it means we have not verified an open licence or redistribution permission for the images.
+
+Until the dataset authors or source terms clarify the rights:
+- Keep downloaded workbook, article text and images local.
+- Do not commit or redistribute the image archive or individual images in this public repository.
+- Do not package images in a public model/demo.
+- Preserve source attribution and seek written clarification before any redistribution or public release of derived media.
+
+Download availability is not the same as permission to redistribute.
+
 ### Required local layout
 
 ```text
