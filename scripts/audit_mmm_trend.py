@@ -22,6 +22,7 @@ import pandas as pd
 
 CANDIDATE_COLUMNS = [f"Image {i} ID" for i in range(1, 11)]
 BEST_MATCH_COLUMNS = ["Best Match Image (BLIP)", "Best Match Image (CLIP)"]
+IMAGE_SELECTION_PRIORITY = ["Best Match Image (CLIP)", "Best Match Image (BLIP)", *CANDIDATE_COLUMNS]
 REQUIRED_COLUMNS = ["File", "Title", "Language", "Authenticity"]
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff"}
 
@@ -48,12 +49,36 @@ def canonical_id(value: str) -> str:
 
 
 def find_matches(image_id: str, index: dict[str, list[Path]]) -> list[Path]:
-    keys = {image_id.casefold(), canonical_id(image_id)}
-    found = {}
-    for key in keys:
-        for path in index.get(key, []):
-            found[str(path.resolve())] = path
-    return sorted(found.values())
+    """Prefer an exact filename match; use extension-insensitive stem as fallback."""
+    exact = {str(p.resolve()): p for p in index.get(image_id.casefold(), [])}
+    if exact:
+        return sorted(exact.values())
+    fallback = {str(p.resolve()): p for p in index.get(canonical_id(image_id), [])}
+    return sorted(fallback.values())
+
+
+def select_record_image(row, index: dict[str, list[Path]]) -> dict:
+    """Mirror the upstream benchmark's CLIP best, BLIP best, then candidate-ID order."""
+    for column in IMAGE_SELECTION_PRIORITY:
+        image_id = clean_id(row.get(column))
+        if not image_id:
+            continue
+        matches = find_matches(image_id, index)
+        if matches:
+            return {
+                "image_id": image_id,
+                "source_column": column,
+                "image_path": str(matches[0].resolve()) if len(matches) == 1 else None,
+                "ambiguous": len(matches) > 1,
+                "match_count": len(matches),
+            }
+    return {
+        "image_id": None,
+        "source_column": None,
+        "image_path": None,
+        "ambiguous": False,
+        "match_count": 0,
+    }
 
 
 def sha256(path: Path) -> str:
@@ -101,11 +126,11 @@ def main() -> int:
         image_index[path.stem.casefold()].append(path)
 
     ref_counts: Counter[str] = Counter()
-    ids_by_row: list[set[str]] = []
+    ids_by_row: list[list[str]] = []
     for _, row in df.iterrows():
-        row_ids = {v for c in CANDIDATE_COLUMNS if (v := clean_id(row[c])) is not None}
+        row_ids = [v for c in CANDIDATE_COLUMNS if (v := clean_id(row[c])) is not None]
         ids_by_row.append(row_ids)
-        ref_counts.update(clean_id(row[c]) for c in CANDIDATE_COLUMNS if clean_id(row[c]) is not None)
+        ref_counts.update(row_ids)
 
     match_map = {image_id: find_matches(image_id, image_index) for image_id in ref_counts}
     matched_ids = {image_id for image_id, paths in match_map.items() if paths}
@@ -142,6 +167,56 @@ def main() -> int:
             "matched_to_local_file": matched,
             "missing_local_file": present - matched,
             "not_listed_among_same_row_candidates": absent_from_candidates,
+        }
+
+    manifest_rows = []
+    selection_sources: Counter[str] = Counter()
+    records_with_selected_image = 0
+    ambiguous_selected_images = 0
+    coverage_by_language: dict[str, Counter] = defaultdict(Counter)
+    coverage_by_authenticity: dict[str, Counter] = defaultdict(Counter)
+
+    for row_no, (_, row) in enumerate(df.iterrows()):
+        selected = select_record_image(row, image_index)
+        has_image = bool(selected["image_path"])
+        if has_image:
+            records_with_selected_image += 1
+        if selected["ambiguous"]:
+            ambiguous_selected_images += 1
+        if selected["source_column"]:
+            selection_sources[selected["source_column"]] += 1
+
+        language = str(row.get("Language", "<MISSING>")).strip() or "<MISSING>"
+        authenticity = str(row.get("Authenticity", "<MISSING>")).strip() or "<MISSING>"
+        for group, key in ((coverage_by_language, language), (coverage_by_authenticity, authenticity)):
+            group[key]["records"] += 1
+            group[key]["with_selected_image"] += int(has_image)
+            group[key]["without_selected_image"] += int(not has_image)
+
+        manifest_rows.append({
+            "row_number_excel": row_no + 2,
+            "record_id": clean_id(row.get("File")),
+            "title": str(row.get("Title", "")) if pd.notna(row.get("Title")) else "",
+            "language": language,
+            "date": str(row.get("dates", "")) if pd.notna(row.get("dates")) else "",
+            "authenticity_original": authenticity,
+            "candidate_id_count": len(ids_by_row[row_no]),
+            "selected_image_id": selected["image_id"] or "",
+            "selected_image_source": selected["source_column"] or "",
+            "selected_image_path": selected["image_path"] or "",
+            "selected_image_ambiguous": selected["ambiguous"],
+            "selected_image_match_count": selected["match_count"],
+        })
+
+    def coverage_dict(counter_map):
+        return {
+            key: {
+                "records": int(counts["records"]),
+                "with_selected_image": int(counts["with_selected_image"]),
+                "without_selected_image": int(counts["without_selected_image"]),
+                "coverage_rate": counts["with_selected_image"] / counts["records"] if counts["records"] else None,
+            }
+            for key, counts in sorted(counter_map.items())
         }
 
     dates = {"column_present": "dates" in df.columns}
@@ -195,6 +270,12 @@ def main() -> int:
                 "mean": sum(map(len, ids_by_row)) / len(ids_by_row) if ids_by_row else 0,
                 "records_over_10": int(sum(len(ids) > 10 for ids in ids_by_row)),
             },
+            "selected_image_records": int(records_with_selected_image),
+            "selected_image_coverage_rate": records_with_selected_image / len(df) if len(df) else None,
+            "records_with_ambiguous_selected_image": int(ambiguous_selected_images),
+            "selection_source_counts": {k: int(v) for k, v in selection_sources.items()},
+            "coverage_by_language": coverage_dict(coverage_by_language),
+            "coverage_by_authenticity": coverage_dict(coverage_by_authenticity),
             "missing_ids": [{"id": k, "reference_count": int(ref_counts[k])} for k in sorted(missing_ids)],
             "filename_collisions": collisions,
         },
@@ -241,7 +322,9 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     json_path = args.output_dir / "mmm_trend_audit.json"
     csv_path = args.output_dir / "mmm_trend_image_id_audit.csv"
+    manifest_path = args.output_dir / "mmm_trend_selected_image_manifest.csv"
     json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    pd.DataFrame(manifest_rows).to_csv(manifest_path, index=False, encoding="utf-8-sig")
     rows = [{
         "image_id": image_id,
         "metadata_reference_count": int(ref_counts[image_id]),
@@ -260,6 +343,8 @@ def main() -> int:
     print(f"Records with at least one local candidate image: {rows_with_local_image:,}/{len(df):,}")
     print(f"JSON report: {json_path}")
     print(f"Image-ID audit: {csv_path}")
+    print(f"Selected-image manifest: {manifest_path}")
+    print(f"Selected-image coverage: {records_with_selected_image:,}/{len(df):,}")
     for warning in report["warnings"]:
         print(f"WARNING: {warning}")
     return 0
