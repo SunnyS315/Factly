@@ -88,7 +88,6 @@ class TestImageIdHelpers(unittest.TestCase):
 
     def test_end_to_end_audit_writes_record_manifest_and_coverage(self):
         import json
-        import os
         from unittest.mock import patch
 
         import pandas as pd
@@ -146,7 +145,7 @@ class TestImageIdHelpers(unittest.TestCase):
                 self.assertEqual(main(), 0)
 
             report = json.loads((output_dir / "mmm_trend_audit.json").read_text(encoding="utf-8"))
-            manifest = pd.read_csv(output_dir / "mmm_trend_selected_image_manifest.csv")
+            manifest = pd.read_csv(output_dir / "mmm_trend_selected_image_manifest.csv", keep_default_na=False)
 
             self.assertEqual(report["records"], 4)
             self.assertEqual(report["images"]["selected_image_records"], 3)
