@@ -71,7 +71,7 @@ No model training begins until the real downloaded archive passes:
 - manual inspection of randomly sampled record/image pairs;
 - review of dataset and image-use terms.
 
-The audit utility is `scripts/audit_mmm_trend.py`. It emits a JSON summary and a CSV of per-ID matches. It was smoke-tested with a small synthetic workbook and image folder; **the actual MMM-TREND archive has not yet been audited**.
+The audit utility is `scripts/audit_mmm_trend.py`. It emits a JSON summary, a CSV of per-ID matches, and a per-record selected-image manifest using the same CLIP → BLIP → candidate 1–10 priority as the upstream benchmark. Exact filenames are preferred; ambiguous matches are left unresolved rather than guessed. It was initially smoke-tested with a small synthetic workbook and image folder; **the actual MMM-TREND archive has not yet been audited**.
 
 ## 7. Reporting requirements
 
