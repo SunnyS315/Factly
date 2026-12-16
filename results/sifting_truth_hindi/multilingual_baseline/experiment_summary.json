@@ -1,0 +1,371 @@
+{
+  "experiment": "fresh",
+  "model_source": "distilbert-base-multilingual-cased",
+  "best_epoch": 4,
+  "best_validation_macro_f1": 0.946467439261133,
+  "test_metrics": {
+    "accuracy": 0.9535315985130112,
+    "precision_macro": 0.9363745303795828,
+    "recall_macro": 0.9539206603217384,
+    "macro_f1": 0.9445028986404242,
+    "confusion_matrix_labels_order": [
+      "झूठ",
+      "सच"
+    ],
+    "confusion_matrix": [
+      [
+        148,
+        7
+      ],
+      [
+        18,
+        365
+      ]
+    ],
+    "classification_report": {
+      "झूठ": {
+        "precision": 0.891566265060241,
+        "recall": 0.9548387096774194,
+        "f1-score": 0.9221183800623053,
+        "support": 155.0
+      },
+      "सच": {
+        "precision": 0.9811827956989247,
+        "recall": 0.9530026109660574,
+        "f1-score": 0.9668874172185431,
+        "support": 383.0
+      },
+      "accuracy": 0.9535315985130112,
+      "macro avg": {
+        "precision": 0.9363745303795828,
+        "recall": 0.9539206603217384,
+        "f1-score": 0.9445028986404242,
+        "support": 538.0
+      },
+      "weighted avg": {
+        "precision": 0.9553639067602706,
+        "recall": 0.9535315985130112,
+        "f1-score": 0.953989274543419,
+        "support": 538.0
+      }
+    },
+    "roc_auc": 0.9920070748757687
+  },
+  "split_sizes": {
+    "train": 2517,
+    "validation": 560,
+    "test": 538
+  },
+  "training_config": {
+    "seed": 42,
+    "max_length": 512,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 16,
+    "max_epochs": 5,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "early_stopping_patience": 2,
+    "loss": "class-weighted cross entropy; weights computed on train only",
+    "input": "News_description",
+    "labels": {
+      "झूठ": 0,
+      "सच": 1
+    },
+    "truncation_stats": {
+      "train": {
+        "records": 2517,
+        "over_512_tokens": 2083,
+        "truncation_rate": 0.8275725069527214,
+        "max_untruncated_tokens": 14620,
+        "median_untruncated_tokens": 688.0
+      },
+      "validation": {
+        "records": 560,
+        "over_512_tokens": 433,
+        "truncation_rate": 0.7732142857142857,
+        "max_untruncated_tokens": 9181,
+        "median_untruncated_tokens": 652.5
+      },
+      "test": {
+        "records": 538,
+        "over_512_tokens": 435,
+        "truncation_rate": 0.8085501858736059,
+        "max_untruncated_tokens": 13487,
+        "median_untruncated_tokens": 665.0
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3198226747605654,
+      "validation_macro_f1": 0.8890398550724637,
+      "validation_accuracy": 0.9,
+      "validation_metrics": {
+        "accuracy": 0.9,
+        "precision_macro": 0.8738156761412575,
+        "recall_macro": 0.9217687074829932,
+        "macro_f1": 0.8890398550724637,
+        "confusion_matrix_labels_order": [
+          "झूठ",
+          "सच"
+        ],
+        "confusion_matrix": [
+          [
+            164,
+            4
+          ],
+          [
+            52,
+            340
+          ]
+        ],
+        "classification_report": {
+          "झूठ": {
+            "precision": 0.7592592592592593,
+            "recall": 0.9761904761904762,
+            "f1-score": 0.8541666666666666,
+            "support": 168.0
+          },
+          "सच": {
+            "precision": 0.9883720930232558,
+            "recall": 0.8673469387755102,
+            "f1-score": 0.9239130434782609,
+            "support": 392.0
+          },
+          "accuracy": 0.9,
+          "macro avg": {
+            "precision": 0.8738156761412575,
+            "recall": 0.9217687074829932,
+            "f1-score": 0.8890398550724637,
+            "support": 560.0
+          },
+          "weighted avg": {
+            "precision": 0.9196382428940568,
+            "recall": 0.9,
+            "f1-score": 0.9029891304347826,
+            "support": 560.0
+          }
+        },
+        "roc_auc": 0.9802523688046647
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.15920774006129554,
+      "validation_macro_f1": 0.941998106060606,
+      "validation_accuracy": 0.95,
+      "validation_metrics": {
+        "accuracy": 0.95,
+        "precision_macro": 0.9322386679000925,
+        "recall_macro": 0.9540816326530612,
+        "macro_f1": 0.941998106060606,
+        "confusion_matrix_labels_order": [
+          "झूठ",
+          "सच"
+        ],
+        "confusion_matrix": [
+          [
+            162,
+            6
+          ],
+          [
+            22,
+            370
+          ]
+        ],
+        "classification_report": {
+          "झूठ": {
+            "precision": 0.8804347826086957,
+            "recall": 0.9642857142857143,
+            "f1-score": 0.9204545454545454,
+            "support": 168.0
+          },
+          "सच": {
+            "precision": 0.9840425531914894,
+            "recall": 0.9438775510204082,
+            "f1-score": 0.9635416666666666,
+            "support": 392.0
+          },
+          "accuracy": 0.95,
+          "macro avg": {
+            "precision": 0.9322386679000925,
+            "recall": 0.9540816326530612,
+            "f1-score": 0.941998106060606,
+            "support": 560.0
+          },
+          "weighted avg": {
+            "precision": 0.9529602220166513,
+            "recall": 0.95,
+            "f1-score": 0.9506155303030304,
+            "support": 560.0
+          }
+        },
+        "roc_auc": 0.98962129494655
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1283638186649316,
+      "validation_macro_f1": 0.9252306770737482,
+      "validation_accuracy": 0.9339285714285714,
+      "validation_metrics": {
+        "accuracy": 0.9339285714285714,
+        "precision_macro": 0.9101498080627504,
+        "recall_macro": 0.9494047619047619,
+        "macro_f1": 0.9252306770737482,
+        "confusion_matrix_labels_order": [
+          "झूठ",
+          "सच"
+        ],
+        "confusion_matrix": [
+          [
+            166,
+            2
+          ],
+          [
+            35,
+            357
+          ]
+        ],
+        "classification_report": {
+          "झूठ": {
+            "precision": 0.8258706467661692,
+            "recall": 0.9880952380952381,
+            "f1-score": 0.8997289972899729,
+            "support": 168.0
+          },
+          "सच": {
+            "precision": 0.9944289693593314,
+            "recall": 0.9107142857142857,
+            "f1-score": 0.9507323568575233,
+            "support": 392.0
+          },
+          "accuracy": 0.9339285714285714,
+          "macro avg": {
+            "precision": 0.9101498080627504,
+            "recall": 0.9494047619047619,
+            "f1-score": 0.9252306770737482,
+            "support": 560.0
+          },
+          "weighted avg": {
+            "precision": 0.9438614725813826,
+            "recall": 0.9339285714285714,
+            "f1-score": 0.9354313489872581,
+            "support": 560.0
+          }
+        },
+        "roc_auc": 0.9918002915451894
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.07933282223289892,
+      "validation_macro_f1": 0.946467439261133,
+      "validation_accuracy": 0.9535714285714286,
+      "validation_metrics": {
+        "accuracy": 0.9535714285714286,
+        "precision_macro": 0.9347975291695264,
+        "recall_macro": 0.9617346938775511,
+        "macro_f1": 0.946467439261133,
+        "confusion_matrix_labels_order": [
+          "झूठ",
+          "सच"
+        ],
+        "confusion_matrix": [
+          [
+            165,
+            3
+          ],
+          [
+            23,
+            369
+          ]
+        ],
+        "classification_report": {
+          "झूठ": {
+            "precision": 0.8776595744680851,
+            "recall": 0.9821428571428571,
+            "f1-score": 0.9269662921348315,
+            "support": 168.0
+          },
+          "सच": {
+            "precision": 0.9919354838709677,
+            "recall": 0.9413265306122449,
+            "f1-score": 0.9659685863874345,
+            "support": 392.0
+          },
+          "accuracy": 0.9535714285714286,
+          "macro avg": {
+            "precision": 0.9347975291695264,
+            "recall": 0.9617346938775511,
+            "f1-score": 0.946467439261133,
+            "support": 560.0
+          },
+          "weighted avg": {
+            "precision": 0.9576527110501029,
+            "recall": 0.9535714285714286,
+            "f1-score": 0.9542678981116536,
+            "support": 560.0
+          }
+        },
+        "roc_auc": 0.9935541180758019
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.06289095958779817,
+      "validation_macro_f1": 0.9439831949584876,
+      "validation_accuracy": 0.9517857142857142,
+      "validation_metrics": {
+        "accuracy": 0.9517857142857142,
+        "precision_macro": 0.9346653911379745,
+        "recall_macro": 0.9553571428571428,
+        "macro_f1": 0.9439831949584876,
+        "confusion_matrix_labels_order": [
+          "झूठ",
+          "सच"
+        ],
+        "confusion_matrix": [
+          [
+            162,
+            6
+          ],
+          [
+            21,
+            371
+          ]
+        ],
+        "classification_report": {
+          "झूठ": {
+            "precision": 0.8852459016393442,
+            "recall": 0.9642857142857143,
+            "f1-score": 0.9230769230769231,
+            "support": 168.0
+          },
+          "सच": {
+            "precision": 0.9840848806366048,
+            "recall": 0.9464285714285714,
+            "f1-score": 0.9648894668400521,
+            "support": 392.0
+          },
+          "accuracy": 0.9517857142857142,
+          "macro avg": {
+            "precision": 0.9346653911379745,
+            "recall": 0.9553571428571428,
+            "f1-score": 0.9439831949584876,
+            "support": 560.0
+          },
+          "weighted avg": {
+            "precision": 0.9544331869374267,
+            "recall": 0.9517857142857142,
+            "f1-score": 0.9523457037111135,
+            "support": 560.0
+          }
+        },
+        "roc_auc": 0.993933734207969
+      }
+    }
+  ]
+}

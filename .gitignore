@@ -57,8 +57,16 @@ models/**
 # Local generated experiment outputs
 /reports/*
 !/reports/README.md
+
 /results/*
 !/results/README.md
+!/results/sifting_truth_hindi/
+!/results/sifting_truth_hindi/multilingual_baseline/
+!/results/sifting_truth_hindi/xfact_transfer/
+!/results/sifting_truth_hindi/multilingual_baseline/experiment_summary.json
+!/results/sifting_truth_hindi/multilingual_baseline/training_history.csv
+!/results/sifting_truth_hindi/xfact_transfer/experiment_summary.json
+!/results/sifting_truth_hindi/xfact_transfer/training_history.csv
 
 # External datasets (locally stored; not redistributed)
 datasets/external/**
