@@ -59,3 +59,6 @@ models/**
 !/reports/README.md
 /results/*
 !/results/README.md
+
+# External datasets (locally stored; not redistributed)
+datasets/external/**
